@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON GAMING STORE</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#080b16;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#11182b;border-bottom:2px solid #00eaff;
+ padding:16px 5%;display:flex;
+ justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:12px;
+}
+.logo{color:#00eaff;font-size:24px;font-weight:bold}
+button{
+ cursor:pointer;border:0;border-radius:8px;
+ padding:12px 15px;background:#00d9f5;
+ color:#06111d;font-weight:bold;
+}
+button:hover{filter:brightness(1.15)}
+.hero{
+ text-align:center;padding:70px 15px;
+ background:linear-gradient(130deg,#28105b,#102c48);
+}
+.hero h1{
+ font-size:clamp(30px,5vw,55px);
+ color:#00eaff;text-shadow:0 0 20px #00eaff;
+}
+.hero p{color:#c3d6ff;font-size:17px}
+main{max-width:1250px;margin:auto;padding:25px}
+h2{color:#00eaff}
+input,select{
+ width:100%;padding:13px;margin:8px 0;
+ background:#11182b;color:white;
+ border:1px solid #405078;border-radius:8px;
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters button{background:#202b43;color:white}
+.filters button.active{background:#00d9f5;color:#06111d}
+.games{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:20px;
+}
+.game{
+ background:#151c30;border:1px solid #34405d;
+ border-radius:14px;padding:12px;transition:.2s;
+ overflow:hidden;
+}
+.game:hover{
+ transform:translateY(-5px);
+ border-color:#00eaff;
+ box-shadow:0 0 16px #00eaff44;
+}
+.cover{
+ width:100%;height:245px;object-fit:contain;
+ background:linear-gradient(135deg,#25115b,#07506b);
+ border-radius:9px;
+}
+.game h3{color:#c5a5ff;margin-bottom:5px}
+.tag{font-size:12px;color:#a5b4fc}
+.price{color:#00eaff;font-size:17px;font-weight:bold}
+.status{
+ display:inline-block;padding:6px 9px;
+ border-radius:20px;font-size:11px;font-weight:bold;
+ margin:7px 0;
+}
+.free{background:#124b38;color:#65ffb0}
+.paid{background:#503b13;color:#ffdc76}
+.game button{width:100%;margin-top:8px}
+.game a{
+ display:block;text-align:center;margin-top:12px;
+ color:#00eaff;text-decoration:none;font-size:13px;
+}
+.cart{
+ margin-top:35px;padding:20px;
+ background:#151c30;border:1px solid #754cff;
+ border-radius:14px;
+}
+.cart-item{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;padding:10px;
+ margin:8px 0;background:#202b43;border-radius:8px;
+}
+.cart-item button{padding:8px 12px}
+.note{
+ margin-top:20px;padding:15px;
+ background:#151c30;border-left:3px solid #00eaff;
+ border-radius:8px;color:#c3d6ff;
+}
+footer{
+ background:#11182b;text-align:center;
+ padding:30px;color:#8793ad;margin-top:40px;
+}
+.empty{text-align:center;padding:25px;color:#a5b4fc}
+@media(max-width:600px){
+ header{justify-content:center}
+ main{padding:15px}
+ .hero{padding:45px 12px}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cover{height:170px}
+ .game{padding:9px}
+ .game h3{font-size:14px}
+ .game button{font-size:11px;padding:9px 5px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⚡ NEON GAMING</div>
+ <button onclick="document.getElementById('carrito').scrollIntoView()">
+ 🛒 Mi lista (<span id="cantidad">0</span>)
+ </button>
+</header>
+
+<section class="hero">
+ <h1>NEON GAMING STORE</h1>
+ <p>🎮 Descubre tu próximo videojuego favorito.</p>
+ <p>🔥 Juegos para PC, Android y iPhone.</p>
+ <button onclick="document.getElementById('tienda').scrollIntoView()">
+ EXPLORAR VIDEOJUEGOS
+ </button>
+</section>
+
+<main>
+
+<section id="tienda">
+<h2>🎮 CATÁLOGO DE VIDEOJUEGOS</h2>
+
+<input id="buscar" placeholder="🔍 Buscar videojuegos..." oninput="mostrar()">
+
+<select id="plataforma" onchange="mostrar()">
+ <option value="Todos">Todas las plataformas</option>
+ <option value="PC">PC</option>
+ <option value="Moviles">Móviles</option>
+ <option value="Android">Android</option>
+ <option value="iOS">iPhone / iPad</option>
+</select>
+
+<div class="filters" id="filtros"></div>
+<div class="games" id="juegos"></div>
+</section>
+
+<section id="carrito" class="cart">
+<h2>❤️ MI LISTA DE VIDEOJUEGOS</h2>
+<div id="productos">Todavía no has añadido juegos.</div>
+<p class="tag">Tus favoritos quedan guardados en este navegador.</p>
+</section>
+
+<div class="note">
+<strong>⚡ NEON GAMING STORE</strong>
+<p>Los enlaces te llevan a las páginas oficiales o tiendas de los videojuegos. Consulta allí los precios y la disponibilidad para tu dispositivo.</p>
+</div>
+
+</main>
+
+<footer>
+<h3>⚡ NEON GAMING</h3>
+Tu universo gamer.
+<p>© 2026 NEON GAMING STORE</p>
+</footer>
+
+<script>
+
+const juegos=[
+
+{
+id:1,nombre:"MINECRAFT",tipo:"Aventura",
+precio:"De pago",plataforma:["PC","Android","iOS"],
+imagen:"https://images.igdb.com/igdb/image/upload/t_cover_big/co49x5.jpg",
+url:"https://www.minecraft.net/",
+descripcion:"Construcción, exploración y supervivencia."
+},
+
+{
+id:2,nombre:"STARDEW VALLEY",tipo:"Simulación",
+precio:"De pago",plataforma:["PC","Android","iOS"],
+app:413150,
+url:"https://www.stardewvalley.net/",
+descripcion:"Construye tu propia granja."
+},
+
+{
+id:3,nombre:"TERRARIA",tipo:"Aventura",
+precio:"De pago",plataforma:["PC","Android","iOS"],
+app:105600,
+url:"https://terraria.org/",
+descripcion:"Explora, construye y combate."
+},
+
+{
+id:4,nombre:"FORTNITE",tipo:"Acción",
+precio:"Gratis",plataforma:["PC","Android"],
+imagen:"https://cdn2.unrealengine.com/fortnite-og-social-1920x1080-1920x1080-9b3c2a.jpg",
+url:"https://www.fortnite.com/download",
+descripcion:"Battle Royale y multijugador."
+},
+
+{
+id:5,nombre:"ROBLOX",tipo:"Multijugador",
+precio:"Gratis",plataforma:["PC","Android","iOS"],
+imagen:"https://images.igdb.com/igdb/image/upload/t_cover_big/co1rgi.jpg",
+url:"https://www.roblox.com/",
+descripcion:"Miles de experiencias creadas por usuarios."
+},
+
+{
+id:6,nombre:"BRAWLHALLA",tipo:"Acción",
+precio:"Gratis",plataforma:["PC","Android","iOS"],
+app:291550,
+url:"https://www.brawlhalla.com/",
+descripcion:"Combates multijugador gratuitos."
+},
+
+{
+id:7,nombre:"AMONG US",tipo:"Multijugador",
+precio:"De pago",plataforma:["PC","Android","iOS"],
+app:945360,
+url:"https://www.innersloth.com/games/among-us/",
+descripcion:"Descubre quién es el impostor."
+},
+
+{
+id:8,nombre:"PORTAL 2",tipo:"Aventura",
+precio:"De pago",plataforma:["PC"],
+app:620,
+url:"https://store.steampowered.com/app/620/Portal_2/",
+descripcion:"Resuelve increíbles puzles."
+},
+
+{
+id:9,nombre:"HOLLOW KNIGHT",tipo:"Aventura",
+precio:"De pago",plataforma:["PC"],
+app:367520,
+url:"https://store.steampowered.com/app/367520/",
+descripcion:"Explora un misterioso reino."
+},
+
+{
+id:10,nombre:"CUPHEAD",tipo:"Acción",
+precio:"De pago",plataforma:["PC"],
+app:268910,
+url:"https://store.steampowered.com/app/268910/",
+descripcion:"Desafíos con estilo de dibujos animados."
+},
+
+{
+id:11,nombre:"CELESTE",tipo:"Aventura",
+precio:"De pago",plataforma:["PC"],
+app:504230,
+url:"https://store.steampowered.com/app/504230/",
+descripcion:"Una aventura de plataformas."
+},
+
+{
+id:12,nombre:"HADES",tipo:"Acción",
+precio:"De pago",plataforma:["PC"],
+app:1145360,
+url:"https://store.steampowered.com/app/1145360/",
+descripcion:"Aventura mitológica llena de acción."
+},
+
+{
+id:13,nombre:"THE SIMS 4",tipo:"Simulación",
+precio:"Gratis",plataforma:["PC"],
+app:1222670,
+url:"https://www.ea.com/games/the-sims/the-sims-4",
+descripcion:"Crea personajes y construye hogares."
+},
+
+{
+id:14,nombre:"GEOMETRY DASH",tipo:"Acción",
+precio:"De pago",plataforma:["PC","Android","iOS"],
+app:322170,
+url:"https://store.steampowered.com/app/322170/",
+descripcion:"Supera niveles al ritmo de la música."
+},
+
+{
+id:15,nombre:"UNDERTALE",tipo:"Aventura",
+precio:"De pago",plataforma:["PC"],
+app:391540,
+url:"https://store.steampowered.com/app/391540/",
+descripcion:"Una aventura con personajes inolvidables."
+},
+
+{
+id:16,nombre:"DEAD CELLS",tipo:"Acción",
+precio:"De pago",plataforma:["PC","Android","iOS"],
+app:588650,
+url:"https://dead-cells.com/",
+descripcion:"Combate y explora mazmorras."
+},
+
+{
+id:17,nombre:"SLIME RANCHER",tipo:"Aventura",
+precio:"De pago",plataforma:["PC"],
+app:433340,
+url:"https://store.steampowered.com/app/433340/",
+descripcion:"Cuida criaturas en un mundo colorido."
+},
+
+{
+id:18,nombre:"DON'T STARVE",tipo:"Supervivencia",
+precio:"De pago",plataforma:["PC","Android","iOS"],
+app:219740,
+url:"https://www.klei.com/games/dont-starve",
+descripcion:"Sobrevive en un mundo misterioso."
+}
+
+];
+
+// Las portadas de Steam utilizan su identificador de aplicación.
+function imagenJuego(j){
+ if(j.app){
+  return `https://cdn.akamai.steamstatic.com/steam/apps/${j.app}/library_600x900.jpg`;
+ }
+ return j.imagen;
+}
+
+let filtro="Todos";
+let lista=[];
+
+try{
+ lista=JSON.parse(localStorage.getItem("neonLista")||"[]");
+ if(!Array.isArray(lista))lista=[];
+}catch(e){lista=[];}
+
+const categorias=[
+"Todos","Gratis","De pago","Aventura",
+"Acción","Simulación","Multijugador",
+"Supervivencia"
+];
+
+function crearFiltros(){
+document.getElementById("filtros").innerHTML=
+categorias.map(c=>`
+<button class="${filtro===c?'active':''}"
+onclick="seleccionar('${c}')">${c}</button>
+`).join("");
+}
+
+function seleccionar(c){
+filtro=c;
+mostrar();
+}
+
+function mostrar(){
+
+crearFiltros();
+
+const busqueda=document.getElementById("buscar").value.toLowerCase();
+const plataforma=document.getElementById("plataforma").value;
+
+const resultado=juegos.filter(j=>{
+
+const nombre=j.nombre.toLowerCase().includes(busqueda);
+
+const categoria=filtro==="Todos"||
+(filtro==="Gratis"&&j.precio==="Gratis")||
+(filtro==="De pago"&&j.precio==="De pago")||
+j.tipo===filtro;
+
+const plataformaOK=plataforma==="Todos"||
+(plataforma==="Moviles"&&
+(j.plataforma.includes("Android")||j.plataforma.includes("iOS")))||
+j.plataforma.includes(plataforma);
+
+return nombre&&categoria&&plataformaOK;
+});
+
+document.getElementById("juegos").innerHTML=
+resultado.map(j=>`
+<article class="game">
+
+<img class="cover"
+src="${imagenJuego(j)}"
+alt="Portada de ${j.nombre}"
+loading="lazy"
+onerror="this.onerror=null;this.src='https://placehold.co/400x600/151c30/00eaff?text=${encodeURIComponent(j.nombre)}';">
+
+<h3>${j.nombre}</h3>
+<div class="tag">${j.tipo}</div>
+
+<span class="status ${j.precio==="Gratis"?"free":"paid"}">
+${j.precio==="Gratis"?"GRATIS":"DE PAGO"}
+</span>
+
+<p class="tag">${j.descripcion}</p>
+
+<p class="price">
+${j.precio==="Gratis"?"0 €":"Consultar precio"}
+</p>
+
+<p class="tag">📱 ${j.plataforma.join(" · ")}</p>
+
+<button onclick="anadir(${j.id})">
+❤️ AÑADIR A MI LISTA
+</button>
+
+<a href="${j.url}" target="_blank" rel="noopener noreferrer">
+VER TIENDA OFICIAL ↗
+</a>
+
+</article>
+`).join("")||'<p class="empty">No hay juegos disponibles.</p>';
+
+}
+
+function guardar(){
+try{
+localStorage.setItem("neonLista",JSON.stringify(lista));
+}catch(e){}
+}
+
+function anadir(id){
+if(!lista.includes(id)){
+lista.push(id);
+guardar();
+}
+actualizar();
+}
+
+function quitar(id){
+lista=lista.filter(x=>x!==id);
+guardar();
+actualizar();
+}
+
+function actualizar(){
+
+document.getElementById("cantidad").textContent=lista.length;
+
+const seleccionados=juegos.filter(j=>lista.includes(j.id));
+
+document.getElementById("productos").innerHTML=
+seleccionados.length?
+seleccionados.map(j=>`
+<div class="cart-item">
+<span>${j.nombre}</span>
+<button onclick="quitar(${j.id})">QUITAR</button>
+</div>
+`).join(""):"Todavía no has añadido juegos.";
+
+}
+
+mostrar();
+actualizar();
+
+</script>
+</body>
+</html>
